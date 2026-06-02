@@ -1,0 +1,16 @@
+# Railway service config for Hermes Agent.
+# Volume (mount path /opt/data) and environment variables are configured in
+# the Railway dashboard, not here — see README.md.
+
+[build]
+builder = "dockerfile"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+# CMD is baked into the Dockerfile ("gateway run"); we only set restart policy.
+restartPolicyType = "always"
+restartPolicyMaxRetries = 10
+# Healthcheck only applies if you enable the API server (API_SERVER_ENABLED=true).
+# Leave commented for a Telegram/Discord-only (no inbound port) deployment.
+# healthcheckPath = "/health"
+# healthcheckTimeout = 30

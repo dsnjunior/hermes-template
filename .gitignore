@@ -1,0 +1,5 @@
+.env
+.env.local
+.env.railway
+*.local
+.DS_Store
